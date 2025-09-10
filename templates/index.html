@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pest Identifier</title>
+  <style>
+    :root{ --bg:#0b1020; --card:#111831; --muted:#8aa0b4; --accent:#4f9cff; --accent-2:#22c55e; --border:#243045; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#0b1020,#0e152b);color:#dbe5f5}
+    header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .wrap{max-width:1000px;margin:0 auto;padding:20px}
+    .title{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed)}
+
+    .panel{margin:24px auto;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+    .panel-body{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;padding:20px}
+    @media (max-width:860px){.panel-body{grid-template-columns:1fr}}
+
+    /* Form */
+    label{font-size:12px;color:var(--muted);letter-spacing:.3px}
+    select, input[type=file]{width:100%;padding:12px 12px;border:1px dashed var(--border);border-radius:12px;background:#0d142a;color:#c9d7f3}
+    .drop{border:1px dashed var(--border);border-radius:14px;padding:14px;background:#0d142a;transition:all .2s}
+    .drop.drag{border-color:var(--accent);background:#0f1733}
+
+    .actions{display:flex;gap:12px;align-items:center;margin-top:6px}
+    .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:600;color:white;cursor:pointer;background:linear-gradient(135deg,var(--accent),#7c3aed);box-shadow:0 8px 20px rgba(79,156,255,.25);transition:transform .08s ease, box-shadow .2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,156,255,.35)}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .ghost{background:transparent;border:1px solid var(--border);color:#c9d7f3}
+
+    /* Preview */
+    .preview{aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0d142a;display:grid;place-items:center}
+    .preview img{width:100%;height:100%;object-fit:cover}
+    .hint{font-size:12px;color:var(--muted)}
+
+    /* Cards & badges */
+    .summary{background:#0d142a;border:1px solid var(--border);border-radius:12px;padding:14px}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;margin-left:8px}
+    .b-low{background:#113519;color:#a5ffce;border:1px solid #215a2b}
+    .b-medium{background:#2e2a12;color:#ffe9a5;border:1px solid #5a5321}
+    .b-high{background:#3a1212;color:#ffb4b4;border:1px solid #5a2121}
+
+    /* Products stacked vertically */
+    .product-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+    .product-card{border:1px solid var(--border);background:#0c1328;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+    .product-card img{width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:#0b1020}
+    .product-card h4{margin:0 0 6px 0;font-size:16px}
+    .product-card a{color:#22c55e;text-decoration:none}
+    .best-glow{ box-shadow:0 0 0 2px rgba(79,156,255,.45), 0 0 12px rgba(79,156,255,.35), inset 0 0 0 1px rgba(79,156,255,.45); border-color:#3c7fe0; }
+
+    /* Loader */
+    .dots{display:inline-flex;gap:4px;align-items:center}
+    .dots span{width:6px;height:6px;border-radius:999px;background:#7aa1ff;animation:b 1.2s infinite ease-in-out}
+    .dots span:nth-child(2){animation-delay:.15s}
+    .dots span:nth-child(3){animation-delay:.3s}
+    @keyframes b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap title"><div class="logo"></div> Pest Identifier</div>
+  </header>
+
+  <div class="wrap panel">
+    <div class="panel-body">
+      <!-- LEFT column -->
+      <section>
+        <div style="display:grid;gap:12px">
+          <div>
+            <label for="state">Your state</label>
+            <select id="state" name="state" required>
+              <option value="">Select state…</option>
+              <!-- United States (Hawaii removed) -->
+              <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+              <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+              <option>Florida</option><option>Georgia</option><option>Idaho</option><option>Illinois</option>
+              <option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option>
+              <option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+              <option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option>
+              <option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option>
+              <option>New Jersey</option><option>New Mexico</option><option>New York</option>
+              <option>North Carolina</option><option>North Dakota</option><option>Ohio</option>
+              <option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+              <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+              <option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option>
+              <option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+            </select>
+          </div>
+
+          <!-- EULA checkbox -->
+          <div>
+            <label>
+              <input type="checkbox" id="eula" />
+              I agree to the <a href="/eula" target="_blank">EULA</a>
+            </label>
+          </div>
+
+          <div class="drop" id="drop">
+            <label for="image">Upload insect image</label>
+            <input id="image" name="image" type="file" accept="image/*" style="display:none" />
+            <div class="actions">
+              <button class="btn ghost" type="button" id="pickBtn">Choose Image</button>
+              <span class="hint">or drag & drop into this area</span>
+            </div>
+          </div>
+
+          <div class="preview" id="preview">
+            <span class="hint">No image selected</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT column -->
+      <aside>
+        <!-- Tips (replaced after identify) -->
+        <div class="summary" id="tipsCard">
+          <div id="tipsContent">
+            <strong>Tips</strong>
+            <ul style="margin:8px 0 0 16px;color:var(--muted)">
+              <li>Upload a clear, close image of the insect.</li>
+              <li>Select your state for local guidance.</li>
+              <li>We’ll show identifications and pest levels.</li>
+            </ul>
+          </div>
+          <div id="threatInfo" style="display:none"></div>
+        </div>
+
+        <!-- Identify button -->
+        <div class="actions" style="margin-top:12px">
+          <button class="btn" id="identifyBtn" type="button">Identify
+            <span class="dots" id="loader" style="display:none;margin-left:8px"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+
+        <!-- Products -->
+        <div class="summary" id="productBox" style="margin-top:12px; display:none;">
+          <div style="font-weight:700;margin-bottom:6px">Recommended products</div>
+          <div class="product-list" id="productList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const stateEl = document.getElementById('state');
+    const eulaEl = document.getElementById('eula');
+    const imageEl = document.getElementById('image');
+    const dropEl = document.getElementById('drop');
+    const pickBtn = document.getElementById('pickBtn');
+    const previewEl = document.getElementById('preview');
+    const identifyBtn = document.getElementById('identifyBtn');
+    const loader = document.getElementById('loader');
+    const tipsContent = document.getElementById('tipsContent');
+    const threatInfo  = document.getElementById('threatInfo');
+    const productBox  = document.getElementById('productBox');
+    const productList = document.getElementById('productList');
+
+    /* Tiptopbio test catalog */
+  /* Tiptopbio test catalog */
+const CATALOG = {
+  "aphid": [
+    { name: "Tiptopbio Aphid Control – Lacewing Larvae", img: "/static/products/test.jpg", url: "https://tiptopbio.com" },
+    { name: "Tiptopbio Aphid Predator – Ladybug",        img: "/static/products/test.jpg", url: "https://tiptopbio.com" },
+    { name: "Tiptopbio Neem Oil RTU",                    img: "/static/products/test.jpg", url: "https://tiptopbio.com" }
+  ],
+  "japanese beetle": [
+    { name: "Tiptopbio Milky Spore Granules",            img: "/static/products/test.jpg", url: "https://tiptopbio.com" },
+    { name: "Tiptopbio Beetle Trap",                     img: "/static/products/test.jpg", url: "https://tiptopbio.com" },
+    { name: "Tiptopbio Neem Concentrate",                img: "/static/products/test.jpg", url: "https://tiptopbio.com" }
+  ]
+};
+
+    function getProductsFor(pestName){
+      if(!pestName) return [];
+      const key = pestName.toLowerCase();
+      if (CATALOG[key]) return CATALOG[key];
+      for (const k of Object.keys(CATALOG)) if (key.includes(k)) return CATALOG[k];
+      return [];
+    }
+
+    function badge(level){
+      if(level==='high') return '<span class="badge b-high">high</span>';
+      if(level==='medium') return '<span class="badge b-medium">medium</span>';
+      return '<span class="badge b-low">low</span>';
+    }
+
+    function showPreview(file){
+      const img = document.createElement('img');
+      img.onload = () => URL.revokeObjectURL(img.src);
+      img.src = URL.createObjectURL(file);
+      previewEl.innerHTML = '';
+      previewEl.appendChild(img);
+    }
+
+    pickBtn.addEventListener('click',()=>imageEl.click());
+    imageEl.addEventListener('change', (e)=>{
+      if(e.target.files && e.target.files[0]) showPreview(e.target.files[0]);
+      tipsContent.style.display = 'block';
+      threatInfo.style.display  = 'none';
+      productBox.style.display  = 'none';
+    });
+
+    function renderThreat(data){
+      tipsContent.style.display = 'none';
+      threatInfo.style.display  = 'block';
+
+      if(data.non_insect){
+        threatInfo.innerHTML = `
+          <div><strong>State:</strong> ${data.state || 'N/A'}</div>
+          <div style="margin-top:6px"><strong>Result:</strong> ❌ No insect identified</div>
+        `;
+        return;
+      }
+
+      const items = (data.detections || []).map(d => `
+        <li><strong>${d.name || 'unknown'}</strong>
+          ${badge(d.pest_level || 'low')}
+          <span style="color:var(--muted)">(${(d.confidence ?? 0).toFixed(2)})</span>
+        </li>
+      `).join('');
+
+      threatInfo.innerHTML = `
+        <div><strong>State:</strong> ${data.state || 'N/A'}</div>
+        <div style="margin-top:6px"><strong>Overall pest level:</strong> ${badge(data.overall_pest_level || 'unknown')}</div>
+        <div style="margin-top:6px"><strong>Detections:</strong></div>
+        <ul style="margin:6px 0 0 18px">${items || '<li>none</li>'}</ul>
+      `;
+    }
+
+    function renderProducts(products){
+      productList.innerHTML = '';
+      if(!products || products.length === 0){
+        productBox.style.display = 'none';
+        return;
+      }
+      productBox.style.display = 'block';
+      products.slice(0,3).forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'product-card' + (idx === 0 ? ' best-glow' : '');
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div>
+            <h4>${p.name}</h4>
+            <a href="${p.url}" target="_blank" rel="noopener">View product →</a>
+          </div>
+        `;
+        productList.appendChild(card);
+      });
+    }
+
+    async function identify(){
+      const file = imageEl.files && imageEl.files[0];
+      const state = stateEl.value;
+
+      if(!state){ alert('Please choose a state first.'); return; }
+      if(!eulaEl.checked){ alert('Please agree to the EULA first.'); return; }
+      if(!file){ alert('Please choose an image first.'); return; }
+
+      const fd = new FormData();
+      fd.append('image', file);
+      fd.append('state', state);
+      fd.append('eula_agree', eulaEl.checked ? 'true' : 'false');
+
+      identifyBtn.disabled = true; loader.style.display='inline-flex';
+
+      try{
+        const res = await fetch('/identify', { method:'POST', body: fd });
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.error || res.statusText);
+
+        renderThreat(data);
+        const topDetection = (data.detections && data.detections[0] && data.detections[0].name) || '';
+        renderProducts(getProductsFor(topDetection));
+      }catch(err){
+        tipsContent.style.display = 'block';
+        threatInfo.style.display  = 'block';
+        threatInfo.innerHTML = `<p style='color:#f88'>Error: ${err.message || err}</p>`;
+        productBox.style.display  = 'none';
+      }finally{
+        identifyBtn.disabled = false; loader.style.display='none';
+      }
+    }
+
+    identifyBtn.addEventListener('click', identify);
+  </script>
+</body>
+</html>
